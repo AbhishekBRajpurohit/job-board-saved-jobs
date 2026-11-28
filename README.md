@@ -42,6 +42,17 @@ Students can save jobs and come back to them after a reload or a server restart.
 
 ### Tests
 
+With the server running:
+
+```
+curl -X POST localhost:3000/api/saved -H "Content-Type: application/json" -d '{"jobId":"j1"}'
+curl localhost:3000/api/saved
+curl -X DELETE localhost:3000/api/saved/j1
+```
+
+On Windows PowerShell, use `curl.exe` and write the body as `"{\"jobId\":\"j1\"}"`.
+
+
 `npm test` runs 34 tests in total: 3 from the starter and 31 new ones covering the store, API routes, and search/filter logic. Each test uses a temporary directory, so running the tests never touches `data/saved.json`.
 
 ### One decision and why
