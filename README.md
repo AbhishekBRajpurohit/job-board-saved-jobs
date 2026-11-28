@@ -40,7 +40,7 @@ Students can save jobs and come back to them after a reload or a server restart.
 - **Errors:** an unknown job id returns `404` with `There is no job with id "..."`. A missing or non-text `jobId`, or broken JSON, returns `400`. A body over 10 KB returns `413`. Removing a job that is not saved returns `404`. A wrong method on an API route returns `405`.
 - **Persistence:** saving the same job twice keeps one copy. Saved jobs are stored in `data/saved.json` (created on first save, ignored by git). You can set `SAVED_FILE=/some/path.json` to keep it somewhere else.
 
-### Tests
+### Try the API
 
 With the server running:
 
@@ -52,6 +52,8 @@ curl -X DELETE localhost:3000/api/saved/j1
 
 On Windows PowerShell, use `curl.exe` and write the body as `"{\"jobId\":\"j1\"}"`.
 
+
+### Tests
 
 `npm test` runs 34 tests in total: 3 from the starter and 31 new ones covering the store, API routes, and search/filter logic. Each test uses a temporary directory, so running the tests never touches `data/saved.json`.
 
