@@ -199,3 +199,15 @@ test("a saved job that was removed from the board is hidden, and can still be un
   assert.equal(res.status, 204);
   assert.deepEqual(JSON.parse(await readFile(path, "utf8")), ["j1"]);
 });
+
+test("a damaged saved file gives a clear 500, and the server keeps working", async (t) => {
+  const path = join(await mkdtemp(join(tmpdir(), "api-")), "saved.json");
+  await writeFile(path, "this is not json");
+  const app = await start(path);
+  t.after(app.stop);
+  const broken = await fetch(`${app.base}/api/saved`);
+  assert.equal(broken.status, 500);
+  assert.ok((await broken.json()).error);
+  const jobs = await fetch(`${app.base}/api/jobs`); // other routes are unaffected
+  assert.equal(jobs.status, 200);
+});
